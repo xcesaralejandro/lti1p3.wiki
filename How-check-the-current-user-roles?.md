@@ -2,6 +2,7 @@ Before starting with the functions that the package provides, it is necessary to
 
 [>>> See role vocabularies HERE <<<](http://www.imsglobal.org/spec/lti/v1p3/#role-vocabularies)
 
+
 If we look at the role tables, these are made up of four scopes: system, institution, membership and person (Although the latter are deprecated, they can still exist). Below, in the point "A.2.3.1 Context sub-roles" a grouping of roles is shown without deepening the scope, with a logic of main role and sub-roles, from there the package is based to make some functions available that will allow you to check the role of a user.
 use Illuminate\Support\Facades\Auth;
 
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\Auth;
 
 
 By default, the above functions will search for sub-roles in all scopes (system, institution, membership and person), the sub-roles for each "Main Role" are defined as an array within the package configuration file, for which, you can modify them from there in case you need it.
-La clase usuario cuenta con un trait que se encarga de los roles y cuenta con algunas propiedades estaticas que servirán para pasar como filtro de scope a las funciones anteriores.
+The user class has a trait that takes care of the roles and has some static properties that will serve to pass as a scope filter to the previous functions.
 
 `public static $SYSTEM_ROLES = 'http://purl.imsglobal.org/vocab/lis/v2/system/person#';`
 
@@ -34,6 +35,7 @@ La clase usuario cuenta con un trait que se encarga de los roles y cuenta con al
 `public static $CONTEX_ROLES = 'http://purl.imsglobal.org/vocab/lis/v2/membership#';`
 
 `public static $PERSON_ROLES = 'http://purl.imsglobal.org/vocab/lti/system/person#';`
+
 
 Then, you can query for a main role in a particular scope as follows:
 
@@ -59,52 +61,66 @@ Then, you can query for a main role in a particular scope as follows:
 
 `Auth::user()->isTestUser(User::$CONTEX_ROLES)`
 
+
 Now we will list some functions that may be useful to you.
+
 **"Friendly role": It is the role without the specification prefix**
+
 
 Returns the roles in a friendly and unique way, this means that if the role is repeated in different scopes, it will only be shown once.
 
 `Auth::user()->getAllRoles() `
 
+
 Returns the system roles in a friendly way
 
 `Auth::user()->getSystemRoles()`
+
 
 Returns institutional roles in a friendly way
 
 `Auth::user()->getInstitutionRoles()`
 
+
 Returns context roles in a friendly way
 
 `Auth::user()->getContextRoles()`
 
+
 Return person roles in a friendly way
 
 `Auth::user()->getPersonRoles()`
+
 
 It receives an array of roles and a context (understand context as the static variables that contain the scope).
 Returns a boolean in case of having any of the roles, if a context is not passed it will be searched in all contexts.
 
 `Auth::user()->hasSomeRolesOf(array $role_list, ?string $role_context=null)`
 
+
 **Example**
 It will look for the roles in all scopes and returns true if it finds any
 
 `Auth::user()->hasSomeRolesOf(['Administrator', 'Instructor'])`
 
+
 It will look for the roles in the context scope and return true if it finds any
 
 `Auth::user()->hasSomeRolesOf(['Administrator', 'Instructor'], User::$CONTEX_ROLES)`
+
 
 It receives a role name and a context (understand context as the static variables that contain the scope).
 Returns a bolean in case of having the role, if a context is not passed it will be searched in all contexts.
 
 `Auth::user()->hasRole(string $role_name , ?string $role_context = null)`
 
+
 **Example**
+
 Will look for the role in all scopes
 
 `Auth::user()->hasRole('Administrator')`
+
 
 Will look for the role in the person scope
 
