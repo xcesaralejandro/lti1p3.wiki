@@ -1,4 +1,17 @@
 ***
+### Version 3.0.1
+
+**1.- Fix roles** 
+
+Since the current user is no longer authenticated and the way roles are stored was reformulated, the roles trait was corrupted. Now methods that query for roles require a context instance to query for roles in a particular context.
+
+**2.- Fix models importation** 
+
+Some model imports kept referencing the original models in the package and not the ones published within your application. If you wanted to add methods or new things in general they would never work because in reality the published model was not the one that was being called.
+Another issue identified was that passing an instance of a model could fail due to the model having a different namespace.
+
+
+***
 ### Version 3.0.0
 
 **1.- Deep linking support.** 
