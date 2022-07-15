@@ -1,4 +1,12 @@
 ***
+### Version 3.0.2
+
+**1.- Remove unused importation** 
+
+Removed an unused import in the launch controller. The import could be confusing and imported the Instance model directly from the package instead of the published model.
+
+
+***
 ### Version 3.0.1
 
 **1.- Fix roles** 
