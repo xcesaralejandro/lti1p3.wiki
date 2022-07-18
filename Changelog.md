@@ -1,4 +1,12 @@
 ***
+### Version 3.1.1
+
+**1.- Prefixed resources** 
+
+You may want to have your own ````style.css```` file and forget about package styles. Now our ````style.css```` is called ````lti1p3_style.css```` to avoid potential collisions.
+Other unused css files were removed.
+
+***
 ### Version 3.1.0
 
 **1.- New functions for get custom vars passed from LMS** 
