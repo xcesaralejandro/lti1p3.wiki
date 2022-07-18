@@ -1,6 +1,42 @@
 ***
 ### Version 3.0.2
 
+**1.- New functions for get custom vars passed from LMS** 
+
+In the content class, in charge of accessing the initial JWT message in a more friendly way, you will now have methods that will allow you to access and check custom variables established in the LTI configuration within the LMS.
+
+````
+    public function getAllCustomVars() : ?object 
+    public function getCustomVar(string $name) : mixed
+    public function hasCustomVar(string $name) : bool
+    public function getCustomVarOrFail(string $name) : mixed
+````
+
+The method names are self-descriptive, just keep in mind that the failure for ````getCustomVarOrFail```` is an Exception.
+
+**2.- Remove optional functions** 
+
+These functions don't really make much sense, they returned ````null```` when a variable didn't exist and you had to check that later. We focus on what is important and leave the control of the optionality to you with the syntax of php 8.
+
+````
+    // Removed functions in content class.
+    public function optionalResourceLinkAttribute(string $attribute) : mixed
+    public function optionalPlatformAttribute(string $attribute) : mixed
+````
+
+Now you can do something like this:
+
+````
+// reference
+$content->getPlatform()->some_optional_var ?? whatever;
+// Example of actual usage
+$validation_context = $content->getPlatform()->validation_context ?? null;
+````
+
+
+***
+### Version 3.0.2
+
 **1.- Remove unused importation** 
 
 Removed an unused import in the launch controller. The import could be confusing and imported the Instance model directly from the package instead of the published model.
