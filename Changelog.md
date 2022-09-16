@@ -1,7 +1,10 @@
 ***
+
 ### Version 4.0.0
 
+
 **1.- Instances have expiration time** 
+
 You may want to use the instances that contain all the necessary context and user information as an authentication token, considering that only one UUID is valid for the client and you have all the information in your backend. In practice, it is not necessary to use the instances and a different authentication system, because the instance will only be created when the LTI launch is correct, in other words, the LMS is in charge of verifying that the user is real.
 
 Now, in the package configuration there is a new key that allows to define null or a number of seconds to determine the durability of the instance, after that, the application will return a 401 to all the routes that it protected with the ````lti_instance_recovery```` middleware.
