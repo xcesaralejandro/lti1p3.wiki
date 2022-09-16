@@ -7,8 +7,6 @@ You may want to use the instances that contain all the necessary context and use
 Now, in the package configuration there is a new key that allows to define null or a number of seconds to determine the durability of the instance, after that, the application will return a 401 to all the routes that it protected with the ````lti_instance_recovery```` middleware.
 
 ***
-
-***
 ### Version 3.1.1
 
 **1.- Prefixed resources** 
