@@ -1,3 +1,10 @@
+### Version 4.0.1
+
+
+**1.- Fix publishing path for views and translations** 
+
+The published views and translations do not overwrite the package files, this was because the call and publish paths were different.
+
 ***
 
 ### Version 4.0.0
