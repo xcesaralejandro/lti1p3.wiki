@@ -1,3 +1,11 @@
+### Version 4.1.0
+
+
+**1.- Add leeway for check if token content is expired** 
+
+Sometimes a lag of seconds could lead to a token expiration just because a request took longer than usual, that doesn't mean the token is actually expired. A maneuver time has been included by default to check if the token is expired or not (240s).
+***
+
 ### Version 4.0.1
 
 
