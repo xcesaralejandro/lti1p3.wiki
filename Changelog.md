@@ -1,3 +1,27 @@
+### Version 5.0.0
+
+
+**1.- Standardize the http code of responses when use lti_instance_recovery middleware** 
+
+In previous versions, passing an incorrect instance could generate 404 responses instead of 401 (unauthorized) among other security problems.
+Now if the token is not valid you will always get a 401 which is easier for the client to control.
+
+**2.- Standardize instance key for lti_instance_recovery middleware** 
+
+In older versions you could pass an instance identifier in the headers or as part of the request. These identifiers were similar but not the same, now for both cases the key is the same. 
+````
+// key name before (HEADERS):
+lti-instance-recovery
+
+// key name before (REQUEST)
+lti_instance_recovery
+
+// key name now, for both cases (HEADERS - REQUEST)
+lti-instance-recovery
+````
+
+***
+
 ### Version 4.1.0
 
 
